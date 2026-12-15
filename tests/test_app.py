@@ -1,6 +1,9 @@
-def test_addition():
-    assert 2 + 3 == 5
+from app import app
 
-
-def test_subtraction():
-    assert 5 - 2 == 3
+def test_home():
+    client = app.test_client()
+    response = client.get("/")
+    
+    assert response.status_code == 200
+    assert b"CI/CD Pipeline is Working" in response.data
+    
