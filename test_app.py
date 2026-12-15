@@ -4,4 +4,4 @@ def test_home():
     client = app.test_client()
     response = client.get("/")
     assert response.status_code == 200
-    assert b"CI/CD Pipeline is Working" in response.data
+    assert b"CI/CD Pipeline is Working. this is my new website" in response.data
